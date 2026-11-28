@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[margin=19mm,columnsep=6mm]{geometry}
+\usepackage{graphicx,booktabs,url}
+\usepackage{times}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\graphicspath{{../../figures/}}
+\begin{document}
+\twocolumn[{\begin{center}
+{\Large\bfseries A1: Breast Cancer Diagnosis}\\[5pt]
+Student: Muskan Mubashar (verify) \quad Roll No.: 70177102\\
+Section: \rule{22mm}{0.4pt}\\
+{\small \url{https://github.com/muskanmubashar5-cloud/AI101-ML-Assignment-70177102}}\\[7pt]
+\end{center}}]
+\section{Introduction}
+Breast cancer classification is a binary classification problem. The aim of this experiment is to compare three machine learning models and investigate whether changing the decision threshold can reduce missed malignant cases. A false negative is especially important in this context because it represents a malignant sample classified as benign. This is an educational experiment, not a clinical diagnostic tool.
+\section{Problem statement}
+The input consists of numerical measurements of cell nuclei. The output is either benign (0) or malignant (1). Accuracy, precision, recall, F1-score and ROC-AUC are used for evaluation. The model is selected using training cross-validation F1, and a threshold is selected with a training recall target of 0.95.
+\section{Dataset and statistics}
+The Wisconsin Diagnostic Breast Cancer dataset [1] is loaded through scikit-learn [2]. It contains 569 samples, 30 numerical features, 357 benign cases and 212 malignant cases. No missing feature values were found. Features include radius, texture, perimeter, area and concavity. Radius, perimeter and area describe related aspects of size, which explains their strong positive correlation.
+\begin{center}
+\includegraphics[width=.82\columnwidth]{classes.png}\\
+{\small Fig. 1. Distribution of benign and malignant samples.}
+\end{center}
+\section{Methodology}
+An 80:20 stratified split produced 455 training and 114 testing samples. The random seed was 42. Five-fold stratified cross-validation was performed on the training data. Standard scaling was applied inside the logistic regression and SVM pipelines. Random forest used the original numerical features.
+\begin{center}
+{\small Table 1. Parameters and selected settings.}\\[3pt]
+\begin{tabular}{@{}p{.22\columnwidth}p{.70\columnwidth}@{}}
+\toprule Model & Settings \\ \midrule
+Logistic & max iterations = 3000 \\
+SVM & C: 0.1, 1, 10; gamma: scale, 0.01. Selected C=10, gamma=scale.\\
+Forest & Trees: 100, 200; depth: 4, 8, None. Selected 100 trees, depth 8.\\ \bottomrule
+\end{tabular}
+\end{center}
+The threshold was selected from out-of-fold training probabilities by maximizing precision among thresholds with recall of at least 0.95. Test labels were not used to select the threshold.
+\begin{center}
+\includegraphics[width=.95\columnwidth]{correlation.png}\\
+{\small Fig. 2. Feature correlation heatmap.}
+\end{center}
+\section{Results and analysis}
+\begin{center}
+{\small Table 2. Training cross-validation F1.}\\[3pt]
+\begin{tabular}{lrr}\toprule Model & Mean & SD\\\midrule Logistic & .9640 & .0207\\ SVM & .9674 & .0114\\ Forest & .9519 & .0207\\\bottomrule\end{tabular}
+\end{center}
+SVM had the highest mean training F1 and was selected for the threshold study. SVM and random forest tied on test accuracy and F1, while logistic regression achieved the highest ROC-AUC.
+\begin{center}
+{\small Table 3. Held-out test results.}\\[3pt]
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}\toprule Model & Acc. & Prec. & Rec. & F1 & AUC\\\midrule Logistic & .965 & .975 & .929 & .951 & .996\\ SVM & .974 & 1.000 & .929 & .963 & .993\\ Forest & .974 & 1.000 & .929 & .963 & .993\\\bottomrule\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=.87\columnwidth]{roc.png}\\
+{\small Fig. 3. ROC curves for the three models.}
+\end{center}
+\subsection{Threshold study}
+The selected threshold was 0.6866. Both it and the default threshold of 0.5 produced 72 true negatives, zero false positives, three false negatives and 39 true positives. Precision remained 1.00 and recall remained 0.9286. Thus, the test recall target of 0.95 was not achieved. The test threshold was not adjusted further.
+\begin{center}
+\includegraphics[width=.88\columnwidth]{confusion.png}\\
+{\small Fig. 4. SVM confusion matrix at selected threshold.}
+\end{center}
+\subsection{Feature importance}
+Permutation importance measured the decrease in F1 after shuffling each feature. Worst texture (0.0458), worst concavity (0.0349) and mean concavity (0.0345) had the largest measured importance. These scores depend on the model and test sample and do not prove causation.
+\subsection{Correlation study}
+Seven features were removed using an absolute training correlation cutoff of 0.95: mean perimeter, mean area, perimeter error, area error, worst radius, worst perimeter and worst area. The reduced model retained 23 features and achieved test F1 of 0.9630, unchanged from the full SVM model. This suggests redundancy among the measured features for this split.
+\section{Conclusion}
+The SVM performed best in training cross-validation and achieved 97.37\% test accuracy. The threshold study did not improve test recall, and three malignant cases were missed. Removing highly correlated features retained the same test F1. Further validation would be needed before generalizing the findings beyond this dataset.
+\section*{AI use disclosure}
+ChatGPT assisted with notebook implementation and report drafting. The reported numbers and figures were extracted from saved notebook outputs. Student review and verification of the final submission remain necessary.
+\section*{References}
+{\small [1] UCI Machine Learning Repository, Breast Cancer Wisconsin (Diagnostic). \url{https://archive.ics.uci.edu/dataset/17/} \\{}[2] Scikit-learn, Breast cancer dataset and model evaluation documentation. \url{https://scikit-learn.org/}}
+\end{document}

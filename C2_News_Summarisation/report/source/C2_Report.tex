@@ -1,0 +1,59 @@
+\documentclass[10pt,a4paper,conference]{IEEEtran}
+\usepackage{graphicx,booktabs,url,adjustbox}
+\begin{document}
+\title{C2 - News Summarisation}
+\author{Student: \underline{\hspace{2cm}} \quad Roll: 70177102 \quad Section: \underline{\hspace{1cm}}\\\url{https://github.com/muskanmubashar5-cloud/AI101-ML-Assignment-70177102}}
+\maketitle
+\section{Introduction}
+Automatic news summaries help readers identify key information quickly. Fine-tuned T5 gives the highest ROUGE scores in the saved experiment.
+\section{Problem Statement}
+Supervised sequence-to-sequence generation from a news article to a short summary. ROUGE-1, ROUGE-2 and ROUGE-L F1 measure overlap, not factual accuracy.
+\section{Dataset Used}
+XSum (EdinburghNLP), a BBC news article and one-sentence summary corpus. The notebook samples fixed-size subsets of the official splits using seed 42. Inputs are truncated for the neural models.
+Dataset licence is not recorded in the uploaded notebook; verify the upstream dataset terms before redistribution.
+\section{Dataset Statistics}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Measure & Value \\
+Train / val / test & 20,000 / 1,000 / 1,000 \\
+Mean train article length & 369.93 words \\
+Mean train summary length & 21.10 words \\
+Train median / P95 article & 295 / 920 words \\
+Train mean compression & 18.36 \\
+Train novel bigram fraction & 0.8764 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/length_stats.png}\caption{Length stats}\end{figure}
+\section{Methodology}
+Google Colab Tesla T4, seed 42. Lead-1 extracts the first sentence. GRU uses train-only vocabulary, attention, teacher forcing and early stopping. T5-small is fine-tuned with article limit 400 and target limit 40 tokens, using AdamW. All models are evaluated on the same 1,000 test articles.
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Model & Settings \\
+GRU & 128 embedding/hidden; Adam 0.001; batch 64; max 12 epochs; patience 2 \\
+T5-small & AdamW 0.00003; batch 8; 2 epochs \\
+Training time & GRU 120.31 s; T5 1301.10 s \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\section{Results and Analysis}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lllll}
+\hline
+Model & R-1 & R-2 & R-L & Words \\
+Lead-1 & .1676 & .0162 & .1236 & 21.10 \\
+GRU & .1814 & .0313 & .1480 & 25.86 \\
+T5 & .2859 & .0784 & .2194 & 18.06 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+XSum requires abstract one-sentence summaries, so the first article sentence often lacks the main conclusion. T5 improves ROUGE-L by about 0.0714 over GRU and produces shorter summaries. Truncation can remove important details later in articles. Repeated phrases in the GRU example about Sarah Johnson illustrate weak generation. T5 incorrectly states that a woman was jailed in that example; the article states the driver was jailed. ROUGE cannot detect all factual mistakes. The notebook creates a 20-row hallucination audit marked TO REVIEW; no completed count is saved. The first five displayed article excerpts are truncated, so a full-source manual audit is still needed.
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/gru_loss.png}\caption{Gru loss}\end{figure}
+\section{Conclusion}
+Fine-tuned T5 improves overlap scores over both baselines. Factuality remains a separate concern; the 20-summary audit must be completed before submission.
+\section*{AI Use Disclosure}
+ChatGPT assisted with notebook implementation, debugging and report drafting. Values were transcribed from saved outputs; no independent rerun was performed.\section*{References}
+\url{https://huggingface.co/datasets/EdinburghNLP/xsum}
+\end{document}

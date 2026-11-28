@@ -1,0 +1,60 @@
+\documentclass[10pt,a4paper,conference]{IEEEtran}
+\usepackage{graphicx,booktabs,url,adjustbox}
+\begin{document}
+\title{C3 - Image Captioning}
+\author{Student: \underline{\hspace{2cm}} \quad Roll: 70177102 \quad Section: \underline{\hspace{1cm}}\\\url{https://github.com/muskanmubashar5-cloud/AI101-ML-Assignment-70177102}}
+\maketitle
+\section{Introduction}
+Image captioning creates natural-language descriptions of visual content. This notebook defines an experiment comparing two frozen CNN encoders with an LSTM decoder. No completed execution is saved in the uploaded file.
+\section{Problem Statement}
+Supervised image-to-text generation. Compare corpus BLEU-1 through BLEU-4, vocabulary diversity and qualitative caption errors.
+\section{Dataset Used}
+Flickr8k is the assigned dataset. The notebook downloads a GitHub mirror instead of Kaggle, extracts image filenames, excludes missing images and cleans captions. The actual cleaned sample count is not available in the uploaded notebook.
+Dataset licence is not recorded in the uploaded notebook; verify the upstream dataset terms before redistribution.
+\section{Dataset Statistics}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Measure & Value \\
+Assigned dataset & Flickr8k \\
+Train / validation planned & 6,000 / 1,000 images \\
+Test planned & Remaining valid images \\
+Vocabulary rule & Frequency \textgreater{}= 5 \\
+Actual counts & Not recorded \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\section{Methodology}
+Seed 42. Split by image before creating train-only vocabulary. Frozen ImageNet-pretrained ResNet-50 and EfficientNet-B0 extract cached features. Image projection and LSTM prefix representation are concatenated before vocabulary softmax. Compare beam widths 1, 3 and 5.
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Setting & Planned value \\
+Encoders & ResNet-50 / EfficientNet-B0 \\
+Decoder & 128 embedding / hidden / image projection \\
+Optimizer & Adam 0.001; batch 64 \\
+Training & Max 15 epochs; patience 2 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\section{Results and Analysis}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{llll}
+\hline
+Model & Beam & BLEU 1--4 & Distinct \\
+ResNet & 1 & Not run & Not run \\
+ResNet & 3 & Not run & Not run \\
+ResNet & 5 & Not run & Not run \\
+EfficientNet & 1 & Not run & Not run \\
+EfficientNet & 3 & Not run & Not run \\
+EfficientNet & 5 & Not run & Not run \\
+\hline
+\end{tabular}
+\end{adjustbox}
+The supplied C3 notebook has no saved execution counts or outputs, so no BLEU, losses, timing, actual data statistics or caption examples can be reported. Previous debugging showed a missing-file problem; the notebook now filters captions against existing images. The package also fixes the missing os import before the path check. The planned experiment should test whether wider beams improve BLEU at the cost of diversity and examine three good and three poor captions for counting, color, action and assumptions. These questions remain unanswered until training completes.
+\section{Conclusion}
+The implementation is prepared but the experiment is not verified. Run on Colab, save the outputs and replace this draft report with measured results before submitting.
+\section*{AI Use Disclosure}
+ChatGPT assisted with notebook implementation, debugging and report drafting. Values were transcribed from saved outputs; no independent rerun was performed.\section*{References}
+\url{https://github.com/jbrownlee/Datasets/releases/tag/Flickr8k}
+\end{document}

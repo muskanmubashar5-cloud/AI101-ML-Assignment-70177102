@@ -1,0 +1,70 @@
+\documentclass[10pt,a4paper,conference]{IEEEtran}
+\usepackage{graphicx,booktabs,url,adjustbox}
+\begin{document}
+\title{B3 - Clothing Review Rating Prediction}
+\author{Student: \underline{\hspace{2cm}} \quad Roll: 70177102 \quad Section: \underline{\hspace{1cm}}\\\url{https://github.com/muskanmubashar5-cloud/AI101-ML-Assignment-70177102}}
+\maketitle
+\section{Introduction}
+Predicting review ratings can help a retailer organize feedback. Balanced logistic regression gave a stronger macro-F1 than unweighted logistic regression, while the three-class version was easier to classify.
+\section{Problem Statement}
+Supervised ordinal five-class prediction of ratings 1--5 from review text and metadata. Accuracy, macro-F1, weighted-F1 and ordinal MAE are used.
+\section{Dataset Used}
+Women's E-Commerce Clothing Reviews dataset (GitHub mirror). Empty review text is removed. Title and review text are joined and cleaned. Age, log feedback count, text length, word count and clothing categories are used. Recommended IND is excluded because it could reveal sentiment.
+Dataset licence is not recorded in the uploaded notebook; verify the upstream dataset terms before redistribution.
+\section{Dataset Statistics}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Measure & Value \\
+Clean rows & 22,641 \\
+Ratings 1 / 2 / 3 & 821 / 1,549 / 2,823 \\
+Ratings 4 / 5 & 4,908 / 12,540 \\
+Missing titles & 2,966 \\
+Mean text length & 326.28 chars \\
+Test samples & 3,397 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/target.png}\caption{Target}\end{figure}
+\section{Methodology}
+Seed 42; stratified 70/15/15 split. Numeric imputation/scaling, one-hot max 30 categories and TF-IDF 1--2 grams (20,000 features, min\_df=2) are fitted on training. Validation macro-F1 selects a model. Three-class labels group 1--2, 3, and 4--5.
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Model & Settings \\
+Logistic & max\_iter=2000; balanced vs unweighted \\
+SVM & LinearSVC; balanced; seed 42 \\
+Forest & 100 trees; balanced; seed 42 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\section{Results and Analysis}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lllll}
+\hline
+Model & Acc. & Macro F1 & Wt. F1 & MAE \\
+Logistic & .6335 & .4875 & .6440 & .4510 \\
+SVM & .6403 & .4554 & .6341 & .4581 \\
+Forest & .6173 & .4065 & .5942 & .4969 \\
+Unweighted LR & .6529 & .4162 & .6193 & .4539 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lllll}
+\hline
+Features & Acc. & Macro F1 & Wt. F1 & MAE \\
+Structured & .2638 & .2009 & .3071 & 1.6064 \\
+Text & .6323 & .4897 & .6432 & .4495 \\
+Combined & .6335 & .4875 & .6440 & .4510 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+Five-star reviews dominate. Per-class recall for ratings 1--5 is 0.47, 0.34, 0.45, 0.49 and 0.78. Adjacent ratings can be ambiguous: a positive chemise review was predicted 4 rather than 5; a positive dress review was predicted 5 rather than 4; a ``too sheer'' review rated 2 was predicted 4, a more serious error. Text-only macro-F1 (0.4897) slightly exceeds combined (0.4875), so metadata adds little. The three-class model scored 0.8184 accuracy, 0.6536 macro-F1 and 0.8309 weighted-F1. Grouped sentiment may be useful for business triage, but it loses star-level detail.
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/confusion.png}\caption{Confusion}\end{figure}
+\section{Conclusion}
+Balanced logistic regression gives a better minority-class balance than unweighted logistic regression. Three-class sentiment simplifies the problem; future work should evaluate ordinal-specific models.
+\section*{AI Use Disclosure}
+ChatGPT assisted with notebook implementation, debugging and report drafting. Values were transcribed from saved outputs; no independent rerun was performed.\section*{References}
+\url{https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews}
+\end{document}

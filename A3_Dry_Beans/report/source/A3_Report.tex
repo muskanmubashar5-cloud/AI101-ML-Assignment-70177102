@@ -1,0 +1,67 @@
+\documentclass[10pt,a4paper,conference]{IEEEtran}
+\usepackage{graphicx,booktabs,url,adjustbox}
+\begin{document}
+\title{A3 - Dry Bean Variety Recognition}
+\author{Student: \underline{\hspace{2cm}} \quad Roll: 70177102 \quad Section: \underline{\hspace{1cm}}\\\url{https://github.com/muskanmubashar5-cloud/AI101-ML-Assignment-70177102}}
+\maketitle
+\section{Introduction}
+Automated sorting can identify bean varieties from grain shape. SVM achieved the best validation macro-F1, and eight PCA components retained the required proportion of the best validation score.
+\section{Problem Statement}
+Supervised seven-class classification from 16 numeric shape measurements. Macro-F1 gives each variety equal weight despite class imbalance.
+\section{Dataset Used}
+UCI Dry Bean Dataset (id 602). Measurements come from images of grains, including area, perimeter, axis lengths and shape factors. The notebook checks missing inputs and scales features in model pipelines.
+Dataset licence is not recorded in the uploaded notebook; verify the upstream dataset terms before redistribution.
+\section{Dataset Statistics}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Measure & Value \\
+Samples & 13,611 \\
+Features / classes & 16 / 7 \\
+Missing inputs & 0 \\
+Dermason / Sira & 3,546 / 2,636 \\
+Seker / Horoz & 2,027 / 1,928 \\
+Cali / Barbunya / Bombay & 1,630 / 1,322 / 522 \\
+Train / val / test & 9,527 / 2,042 / 2,042 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/classes.png}\caption{Classes}\end{figure}
+\section{Methodology}
+Stratified 70/15/15 split, seed 42. StandardScaler is fitted within the training pipeline. Logistic regression compares weighted and unweighted settings; SVM and forest are tuned on validation macro-F1. PCA is fitted on training inputs and evaluated on validation for k=2, 4, 8, 16.
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Model & Settings / search \\
+Logistic & C = 0.1, 1, 10; weights None/balanced \\
+SVM & RBF; C = 1, 10; selected 10 \\
+Forest & 100 trees; depth 10 or None \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\section{Results and Analysis}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lllll}
+\hline
+Model & Val F1 & Acc. & Macro F1 & Wt. F1 \\
+Logistic .1 & .9365 & .9172 & .9291 & .9173 \\
+Logistic 1 & .9366 & .9202 & .9327 & .9203 \\
+Logistic 10 & .9389 & .9182 & .9303 & .9184 \\
+Balanced .1 & .9348 & .9148 & .9296 & .9152 \\
+Balanced 1 & .9343 & .9123 & .9275 & .9126 \\
+Balanced 10 & .9349 & .9119 & .9271 & .9124 \\
+SVM 1 & .9393 & .9236 & .9354 & .9237 \\
+SVM 10 & .9397 & .9256 & .9360 & .9256 \\
+Forest 10 & .9345 & .9182 & .9294 & .9182 \\
+Forest None & .9348 & .9192 & .9309 & .9191 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+Bombay has precision and recall 1.00 in the saved classification report; Sira has the lowest F1 (0.87), consistent with overlapping shape characteristics. Sira and Dermason are difficult to distinguish with similar size/shape features. Balanced logistic regression did not improve validation macro-F1 at the tested C values. PCA validation macro-F1 for 2, 4, 8 and 16 components was 0.8554, 0.8955, 0.9397 and 0.9397. Eight components are sufficient under the 98\% rule. The notebook prints test scores for all candidates, although selection is based on validation; a stricter protocol would keep test evaluation to the selected model only.
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/confusion.png}\caption{Confusion}\end{figure}
+\section{Conclusion}
+SVM C=10 gave 92.56\% test accuracy and 0.9360 macro-F1. Reducing to eight PCA components maintained validation performance. Independent bean batches would test generalization.
+\section*{AI Use Disclosure}
+ChatGPT assisted with notebook implementation, debugging and report drafting. Values were transcribed from saved outputs; no independent rerun was performed.\section*{References}
+\url{https://archive.ics.uci.edu/dataset/602/dry+bean+dataset}
+\end{document}

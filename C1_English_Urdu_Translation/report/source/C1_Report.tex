@@ -1,0 +1,70 @@
+\documentclass[10pt,a4paper,conference]{IEEEtran}
+\usepackage{graphicx,booktabs,url,adjustbox}
+\begin{document}
+\title{C1 - English-to-Urdu Translation}
+\author{Student: \underline{\hspace{2cm}} \quad Roll: 70177102 \quad Section: \underline{\hspace{1cm}}\\\url{https://github.com/muskanmubashar5-cloud/AI101-ML-Assignment-70177102}}
+\maketitle
+\section{Introduction}
+Translation helps users access information across languages. The pretrained MarianMT model substantially outperformed a small GRU trained on a subset of parallel sentences.
+\section{Problem Statement}
+Supervised sequence-to-sequence translation from English text to Urdu text. Corpus BLEU and chrF compare generated translations to references; higher is better.
+\section{Dataset Used}
+OPUS-100 English--Urdu parallel corpus. Training and validation remove empty pairs, length ratios above 3, sentences above 30 words, targets without Urdu-range characters and exact duplicates. The original 2,000 test pairs remain unchanged.
+Dataset licence is not recorded in the uploaded notebook; verify the upstream dataset terms before redistribution.
+\section{Dataset Statistics}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Measure & Value \\
+Raw training subset & 150,000 \\
+After ratio / length & 148,996 / 91,668 \\
+After Urdu / unique & 90,908 / 89,172 \\
+Train / val / test & 75,000 / 1,331 / 2,000 \\
+Vocab (each language) & 8,000 \\
+Test OOV EN / UR & 13.65\% / 7.00\% \\
+Mean train length EN / UR & 13.53 / 15.65 words \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/length_stats.png}\caption{Length stats}\end{figure}
+\section{Methodology}
+Google Colab Tesla T4, seed 42. Train-only word vocabularies, padded sequences of length 32. GRU encoder/decoder with dot-product attention and teacher forcing; padding ignored in cross-entropy. Adam and gradient clipping; validation loss selects checkpoint. Compare greedy and beam 4 against pretrained Helsinki-NLP/opus-mt-en-ur on the same test pairs.
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Model & Settings \\
+GRU & 128 embedding/hidden; Adam 0.001; batch 64; max 12 epochs; patience 2 \\
+Actual GRU & 6 epochs; 113.50 seconds \\
+MarianMT & Pretrained; no fine-tuning \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\section{Results and Analysis}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lll}
+\hline
+Model / decoding & BLEU & chrF \\
+GRU greedy & 2.8844 & 14.7782 \\
+GRU beam 4 & 3.1490 & 14.6857 \\
+MarianMT & 26.0201 & 43.7522 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lll}
+\hline
+Source words & Greedy BLEU & Beam 4 BLEU \\
+0--10 & 2.7496 & 3.5498 \\
+11--20 & 3.0951 & 4.4588 \\
+21+ & 2.3380 & 2.3853 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+Beam search improves corpus BLEU slightly but reduces chrF slightly. The pretrained model leads beam GRU by 22.87 BLEU points. Long sentences have the lowest BLEU, consistent with fixed input length and limited vocabulary. Several examples generate repeated \textless{}unk\textgreater{} tokens, including the sentence about community service and the one about the speaker's mother's boyfriend. The pretrained output is not flawless either (the Kuwait example loses information). Larger pretrained training data and subword handling likely explain the gap; OPUS overlap is possible but not verified. Ten translation examples and two attention plots are retained in the notebook; no claim of human-verified translation quality is made.
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/loss.png}\caption{Loss}\end{figure}
+\section{Conclusion}
+MarianMT is much stronger for this test set. Subword tokenization, larger training data and a careful contamination check would improve the experiment.
+\section*{AI Use Disclosure}
+ChatGPT assisted with notebook implementation, debugging and report drafting. Values were transcribed from saved outputs; no independent rerun was performed.\section*{References}
+\url{https://huggingface.co/datasets/Helsinki-NLP/opus-100}
+\end{document}

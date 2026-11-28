@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper,conference]{IEEEtran}
+\usepackage{graphicx,booktabs,url,adjustbox}
+\begin{document}
+\title{B2 - Wine Score Prediction}
+\author{Student: \underline{\hspace{2cm}} \quad Roll: 70177102 \quad Section: \underline{\hspace{1cm}}\\\url{https://github.com/muskanmubashar5-cloud/AI101-ML-Assignment-70177102}}
+\maketitle
+\section{Introduction}
+Review text and wine metadata can help estimate expert scores. The combined linear SVR achieved the lowest test error among the compared models.
+\section{Problem Statement}
+Supervised regression predicts the expert points score from tasting notes, price and categorical metadata. MAE and RMSE measure score error; R2 measures explained variation.
+\section{Dataset Used}
+Wine Reviews dataset, using a GitHub CSV mirror. The notebook removes unnamed index columns and duplicate description/title/points combinations before splitting. Missing price is represented by an indicator and log price is imputed in the model pipeline.
+Dataset licence is not recorded in the uploaded notebook; verify the upstream dataset terms before redistribution.
+\section{Dataset Statistics}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Measure & Value \\
+Clean rows & 119,988 \\
+Score range / mean & 80--100 / 88.44 \\
+Missing price & 8,395 \\
+Median price & 25 \\
+Mean note length & 242.81 chars \\
+Split & 80/10/10 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/price.png}\caption{Price}\end{figure}
+\section{Methodology}
+Seed 42; 80/10/10 split after deduplication. Log price, missing-price indicator, text length and word count are used with categorical metadata. One-hot encoder caps categories at 30; TF-IDF uses unigrams/bigrams, min\_df=2, max 20,000. Preprocessing is fitted on training; validation selects the model.
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Model & Settings \\
+Mean & DummyRegressor \\
+Ridge & alpha=10; lsqr \\
+Linear SVR & max\_iter=3000; seed 42 \\
+Boosting & TruncatedSVD 64 + HistGradientBoosting \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\section{Results and Analysis}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{llll}
+\hline
+Model & MAE & RMSE & R2 \\
+Mean & 2.5290 & 3.0923 & -.0000 \\
+Ridge & 1.1922 & 1.5288 & .7556 \\
+SVR & 1.1607 & 1.4858 & .7691 \\
+Boosting & 1.7074 & 2.1615 & .5114 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{llll}
+\hline
+Features & MAE & RMSE & R2 \\
+Structured & 1.8301 & 2.3294 & .4326 \\
+Text & 1.3129 & 1.6696 & .7085 \\
+Combined & 1.1607 & 1.4858 & .7691 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+Adding text to metadata reduces MAE from 1.8301 to 1.1607 (0.6694 points). Log-price correlation with points is 0.6177. Ridge words such as complex and delicious have positive coefficients; lacks, thin and simple have negative coefficients. MAE is 1.5447 for scores 80--84, 1.0151 for 85--89, 1.2188 for 90--94 and 1.9785 for 95--100. Extreme scores are rarer and predictions tend toward the central range. Duplicates across splits could make errors artificially low. Deduplication reduces that risk, but repeated wines or reviewers may still be present. Settings are fixed rather than extensively tuned.
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/residual.png}\caption{Residual}\end{figure}
+\section{Conclusion}
+Text is a strong predictor and the combined SVR improves on metadata alone. Grouped evaluation by wine or winery could better measure performance on unfamiliar wines.
+\section*{AI Use Disclosure}
+ChatGPT assisted with notebook implementation, debugging and report drafting. Values were transcribed from saved outputs; no independent rerun was performed.\section*{References}
+\url{https://www.kaggle.com/datasets/zynicide/wine-reviews}
+\end{document}

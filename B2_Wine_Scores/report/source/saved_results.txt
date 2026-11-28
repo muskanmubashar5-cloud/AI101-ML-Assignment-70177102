@@ -1,0 +1,139 @@
+Cell 26:
+(119988, 18)
+
+
+Cell 27:
+country                     59
+description                  0
+designation              34545
+points                       0
+price                     8395
+province                    59
+region_1                 19560
+region_2                 73219
+taster_name              24917
+taster_twitter_handle    29446
+title                        0
+variety                      1
+winery                       0
+log_price                 8395
+price_missing                0
+text                         0
+length                       0
+words                        0
+dtype: int64
+
+
+Cell 28:
+count    119988.000000
+mean        242.810781
+std          67.142435
+min          20.000000
+25%         197.000000
+50%         237.000000
+75%         283.000000
+max         829.000000
+Name: length, dtype: float64
+
+
+Cell 29:
+              points          price      log_price
+count  119988.000000  111593.000000  111593.000000
+mean       88.442236      35.620747       3.316905
+std         3.092915      42.103728       0.659363
+min        80.000000       4.000000       1.386294
+25%        86.000000      17.000000       2.833213
+50%        88.000000      25.000000       3.218876
+75%        91.000000      42.000000       3.737670
+max       100.000000    3300.000000       8.101678
+
+
+Cell 30:
+            points  log_price
+points     1.00000    0.61766
+log_price  0.61766    1.00000
+
+
+Cell 33:
+country
+US           50457
+France       20353
+Italy        17940
+Spain         6116
+Portugal      5256
+Chile         4184
+Argentina     3544
+Austria       3034
+Australia     2197
+Germany       1992
+Name: count, dtype: int64
+
+
+Cell 34:
+variety
+Pinot Noir                  12278
+Chardonnay                  10868
+Cabernet Sauvignon           8840
+Red Blend                    8243
+Bordeaux-style Red Blend     6471
+Riesling                     4773
+Sauvignon Blanc              4575
+Syrah                        3828
+Rosé                         3220
+Merlot                       2896
+Name: count, dtype: int64
+
+
+Cell 56:
+      model       MAE      RMSE        R2
+0      Mean  2.529015  3.092340 -0.000007
+1     Ridge  1.192223  1.528775  0.755592
+2       SVR  1.160704  1.485799  0.769140
+3  Boosting  1.707364  2.161497  0.511418
+
+
+Cell 59:
+Selected SVR
+
+
+Cell 63:
+     features       MAE      RMSE        R2
+0  structured  1.830114  2.329392  0.432568
+1        text  1.312881  1.669610  0.708487
+2    combined  1.160704  1.485799  0.769140
+
+
+Cell 70:
+band
+(79, 84]     1.544712
+(84, 89]     1.015119
+(89, 94]     1.218778
+(94, 100]    1.978517
+Name: error, dtype: float64
+
+
+Cell 71:
+text__lacks       -4.789938
+text__thin        -4.654677
+text__simple      -4.578731
+text__sour        -4.404373
+text__vegetal     -4.067080
+text__bitter      -3.589092
+text__flat        -3.501699
+text__overripe    -3.377294
+text__dull        -3.247874
+text__sugary      -3.074360
+text__years        4.850887
+text__great        4.954050
+text__rich         5.176501
+text__of           5.254942
+text__gorgeous     5.283735
+text__long         5.325560
+text__beautiful    5.905486
+text__delicious    6.124732
+text__complex      6.343825
+text__and          6.363529
+dtype: float64
+
+
+Cell 143: NameError: name 'A' is not defined

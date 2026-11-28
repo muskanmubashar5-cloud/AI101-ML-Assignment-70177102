@@ -1,0 +1,69 @@
+\documentclass[10pt,a4paper,conference]{IEEEtran}
+\usepackage{graphicx,booktabs,url,adjustbox}
+\begin{document}
+\title{B1 - Fake Job Posting Detection}
+\author{Student: \underline{\hspace{2cm}} \quad Roll: 70177102 \quad Section: \underline{\hspace{1cm}}\\\url{https://github.com/muskanmubashar5-cloud/AI101-ML-Assignment-70177102}}
+\maketitle
+\section{Introduction}
+Fraudulent job advertisements can waste applicants' time and expose them to scams. The combined text and metadata SVM achieved the strongest fraud-class F1 in the saved run.
+\section{Problem Statement}
+Binary supervised classification: predict fraudulent (1) or real (0) from job text and structured fields. Fraud F1, precision, recall and PR-AUC matter more than accuracy because fraud is rare.
+\section{Dataset Used}
+Real or Fake Job Posting Prediction dataset (EMSCAD). The notebook uses a GitHub CSV mirror. Job title, company profile, description, requirements and benefits are joined and cleaned; missingness flags, text length, word count, binary and categorical fields are included.
+Dataset licence is not recorded in the uploaded notebook; verify the upstream dataset terms before redistribution.
+\section{Dataset Statistics}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Measure & Value \\
+Rows & 17,880 \\
+Real / fraud & 95.16\% / 4.84\% \\
+Mean text length & 2,670 chars \\
+Missing salary range & 15,012 \\
+Missing company profile & 3,308 \\
+Split & 70/15/15 stratified \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/target.png}\caption{Target}\end{figure}
+\section{Methodology}
+Seed 42; stratified training/validation/test. Numeric imputation and scaling, one-hot categorical encoding (max 30 categories) and word TF-IDF (1--2 grams, max 20,000, min\_df=2) are fitted on training. Class weights address imbalance. Validation PR curves choose the decision threshold for F1; test metrics use that threshold.
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Model & Settings \\
+Logistic & Balanced weights; max\_iter=2000 \\
+Linear SVM & Balanced weights; seed 42 \\
+Forest & 100 trees; balanced weights; seed 42 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\section{Results and Analysis}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{llllll}
+\hline
+Model & Prec. & Recall & F1 & PR-AUC & ROC-AUC \\
+Logistic & .8125 & .8000 & .8062 & .8876 & .9861 \\
+SVM & .8661 & .8462 & .8560 & .9370 & .9872 \\
+Forest & .9149 & .6615 & .7679 & .8687 & .9827 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{llllll}
+\hline
+Features & Prec. & Recall & F1 & PR-AUC & ROC-AUC \\
+Structured & .2997 & .6615 & .4125 & .3707 & .9003 \\
+Text & .8761 & .7615 & .8148 & .9053 & .9810 \\
+Combined & .8661 & .8462 & .8560 & .9370 & .9872 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+Always predicting real obtains 95.16\% accuracy but misses every fraud. Combining text and structured features raises F1 from 0.8148 (text only) to 0.8560 and from 0.4125 (structured only). The SVM threshold is 0.048254 on its decision score; this is not a calibrated probability. Ads without a logo have a fraud rate of 15.93\% versus 1.99\% with a logo. Terms such as ``money'' and ``earn'' have positive logistic coefficients, but they may also appear in legitimate advertisements. False positives include a senior process engineer and an accounting clerk advert; these need human review. The saved run uses fixed model settings rather than a broad hyperparameter search.
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/pr.png}\caption{Pr}\end{figure}
+\section{Conclusion}
+The combined SVM offers the strongest fraud detection balance in this run. A human review process and validation on new job postings would help manage false alarms.
+\section*{AI Use Disclosure}
+ChatGPT assisted with notebook implementation, debugging and report drafting. Values were transcribed from saved outputs; no independent rerun was performed.\section*{References}
+\url{https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction}
+\end{document}

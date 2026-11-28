@@ -1,0 +1,100 @@
+Cell 16:
+            cement         slag          ash        water  superplasticizer  \
+count  1030.000000  1030.000000  1030.000000  1030.000000       1030.000000   
+mean    281.167864    73.895825    54.188350   181.567282          6.204660   
+std     104.506364    86.279342    63.997004    21.354219          5.973841   
+min     102.000000     0.000000     0.000000   121.800000          0.000000   
+25%     192.375000     0.000000     0.000000   164.900000          0.000000   
+50%     272.900000    22.000000     0.000000   185.000000          6.400000   
+75%     350.000000   142.950000   118.300000   192.000000         10.200000   
+max     540.000000   359.400000   200.100000   247.000000         32.200000   
+
+            coarse         fine          age  
+count  1030.000000  1030.000000  1030.000000  
+mean    972.918932   773.580485    45.662136  
+std      77.753954    80.175980    63.169912  
+min     801.000000   594.000000     1.000000  
+25%     932.000000   730.950000     7.000000  
+50%     968.000000   779.500000    28.000000  
+75%    1029.400000   824.000000    56.000000  
+max    1145.000000   992.600000   365.000000  
+
+
+Cell 17:
+cement              0
+slag                0
+ash                 0
+water               0
+superplasticizer    0
+coarse              0
+fine                0
+age                 0
+dtype: int64
+
+
+Cell 21:
+cement              0.497832
+slag                0.134829
+ash                -0.105755
+water              -0.289633
+superplasticizer    0.366079
+coarse             -0.164935
+fine               -0.167241
+age                 0.328873
+strength            1.000000
+Name: strength, dtype: float64
+
+
+Cell 32:
+Linear False {}
+Polynomial Ridge False {'polynomialfeatures__degree': 3, 'ridge__alpha': 1}
+Forest False {'randomforestregressor__max_depth': None, 'randomforestregressor__n_estimators': 200}
+Linear True {}
+Polynomial Ridge True {'polynomialfeatures__degree': 3, 'ridge__alpha': 10}
+Forest True {'randomforestregressor__max_depth': None, 'randomforestregressor__n_estimators': 200}
+
+
+Cell 33:
+              model  engineered    CV_RMSE    CV_std       MAE      RMSE  \
+0            Linear       False  10.627062  0.477243  7.745559  9.796476   
+1  Polynomial Ridge       False   6.222064  0.514458  4.929739  7.093474   
+2            Forest       False   5.303757  0.428536  3.787487  5.530364   
+3            Linear        True   7.036398  0.533377  5.288623  6.573016   
+4  Polynomial Ridge        True   4.855160  0.516467  4.065828  5.761726   
+5            Forest        True   5.275053  0.315847  3.714668  5.392638   
+
+         R2  
+0  0.627553  
+1  0.804727  
+2  0.881305  
+3  0.832331  
+4  0.871166  
+5  0.887143  
+
+
+Cell 45:
+      age  absolute_error
+382    28       24.496389
+908    28       23.218500
+971    28       23.004344
+919    28       19.732338
+982    28       19.664324
+1001   28       15.960903
+844    28       15.911338
+843    28       12.189239
+478     7       12.080561
+462   100       11.042330
+
+
+Cell 46:
+log_age             13.350089
+cement              10.290131
+superplasticizer     8.968988
+slag                 8.923868
+ash                  5.384072
+water                4.272108
+age                  4.121280
+fine                 3.711215
+ratio                3.236424
+coarse               3.005410
+dtype: float64

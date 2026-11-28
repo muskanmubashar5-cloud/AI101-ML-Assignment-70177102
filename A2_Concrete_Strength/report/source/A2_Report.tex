@@ -1,0 +1,62 @@
+\documentclass[10pt,a4paper,conference]{IEEEtran}
+\usepackage{graphicx,booktabs,url,adjustbox}
+\begin{document}
+\title{A2 - Concrete Strength Prediction}
+\author{Student: \underline{\hspace{2cm}} \quad Roll: 70177102 \quad Section: \underline{\hspace{1cm}}\\\url{https://github.com/muskanmubashar5-cloud/AI101-ML-Assignment-70177102}}
+\maketitle
+\section{Introduction}
+Predicting concrete strength from the mixture and curing age can help engineers compare recipes before physical tests. The engineered polynomial model had the lowest cross-validation RMSE, while the engineered forest had the lowest test RMSE.
+\section{Problem Statement}
+Supervised regression: eight mixture and age measurements are inputs; compressive strength in MPa is the target. Lower MAE and RMSE and higher R2 are preferred.
+\section{Dataset Used}
+UCI Concrete Compressive Strength dataset (id 165). The notebook renames the eight input columns and checks missing values. The data consist of concrete mixture measurements and their tested strength.
+Dataset licence is not recorded in the uploaded notebook; verify the upstream dataset terms before redistribution.
+\section{Dataset Statistics}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Measure & Value \\
+Samples & 1,030 \\
+Numeric inputs & 8 \\
+Missing inputs & 0 \\
+Age range & 1--365 days \\
+Age median & 28 days \\
+Train / test & 824 / 206 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/histograms.png}\caption{Histograms}\end{figure}
+\section{Methodology}
+An 80/20 split with seed 42 is used. Five-fold shuffled cross-validation on the training subset tunes model parameters using negative RMSE. Pipelines fit imputation and scaling inside the training folds. Water/cement and log1p(age) are added in a second experiment.
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ll}
+\hline
+Model & Settings / search \\
+Linear & Median/mean default imputer; standard scaling \\
+Polynomial Ridge & Degree 2, 3; alpha 1, 10, 100; selected degree 3, alpha 1 / 10 (raw / engineered) \\
+Forest & Depth 8 or None; 100 or 200 trees; selected None, 200 for both \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\section{Results and Analysis}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{llllll}
+\hline
+Model & New & CV RMSE $\pm$ SD & MAE & RMSE & R2 \\
+Linear & No & 10.627 $\pm$ .477 & 7.746 & 9.796 & .628 \\
+Poly Ridge & No & 6.222 $\pm$ .514 & 4.930 & 7.093 & .805 \\
+Forest & No & 5.304 $\pm$ .429 & 3.787 & 5.530 & .881 \\
+Linear & Yes & 7.036 $\pm$ .533 & 5.289 & 6.573 & .832 \\
+Poly Ridge & Yes & 4.855 $\pm$ .516 & 4.066 & 5.762 & .871 \\
+Forest & Yes & 5.275 $\pm$ .316 & 3.715 & 5.393 & .887 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+Age and strength are not related by a constant slope: strength typically increases rapidly and then levels off. The linear model therefore misses curvature. Both engineered features improved test MAE and RMSE for all three models, with the biggest gain in the linear model. Cement has a positive correlation with strength (0.498), while water has a negative correlation (-0.290). The selected polynomial model has its largest absolute error (24.50 MPa) at age 28 days; eight of its ten largest errors occur at that age. Permutation importance ranks log\_age first and cement second, although correlated inputs make individual importance difficult to interpret. The forest has better test RMSE, but selecting it after seeing the test would compromise the holdout.
+\begin{figure}[ht]\centering\includegraphics[width=\columnwidth]{../../figures/residual.png}\caption{Residual}\end{figure}
+\section{Conclusion}
+Feature engineering helped all three models. The cross-validation winner is polynomial Ridge with engineered features; the forest is a useful alternative. Further validation on independent concrete recipes is needed.
+\section*{AI Use Disclosure}
+ChatGPT assisted with notebook implementation, debugging and report drafting. Values were transcribed from saved outputs; no independent rerun was performed.\section*{References}
+\url{https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength}
+\end{document}

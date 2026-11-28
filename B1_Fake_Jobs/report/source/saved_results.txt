@@ -1,0 +1,174 @@
+Cell 15:
+Always-real accuracy: 0.9515659955257271
+
+
+Cell 25:
+(17880, 26)
+
+
+Cell 26:
+job_id                         0
+title                          0
+location                     346
+department                 11547
+salary_range               15012
+company_profile             3308
+description                    1
+requirements                2696
+benefits                    7212
+telecommuting                  0
+has_company_logo               0
+has_questions                  0
+employment_type             3471
+required_experience         7050
+required_education          8105
+industry                    4903
+function                    6455
+fraudulent                     0
+title_missing                  0
+company_profile_missing        0
+description_missing            0
+requirements_missing           0
+benefits_missing               0
+text                           0
+length                         0
+words                          0
+dtype: int64
+
+
+Cell 27:
+count    17880.000000
+mean      2670.464094
+std       1465.514148
+min         18.000000
+25%       1595.000000
+50%       2522.000000
+75%       3475.000000
+max      14945.000000
+Name: length, dtype: float64
+
+
+Cell 28:
+job_id                      0.000000
+title                       0.000000
+location                    1.935123
+department                 64.580537
+salary_range               83.959732
+company_profile            18.501119
+description                 0.005593
+requirements               15.078300
+benefits                   40.335570
+telecommuting               0.000000
+has_company_logo            0.000000
+has_questions               0.000000
+employment_type            19.412752
+required_experience        39.429530
+required_education         45.329978
+industry                   27.421700
+function                   36.101790
+fraudulent                  0.000000
+title_missing               0.000000
+company_profile_missing     0.000000
+description_missing         0.000000
+requirements_missing        0.000000
+benefits_missing            0.000000
+text                        0.000000
+length                      0.000000
+words                       0.000000
+dtype: float64
+
+
+Cell 29:
+fraudulent
+0    0.951566
+1    0.048434
+Name: proportion, dtype: float64
+
+
+Cell 30:
+has_company_logo
+0    0.159290
+1    0.019902
+Name: fraudulent, dtype: float64
+
+
+Cell 31:
+employment_type
+Contract     0.028871
+Full-time    0.042169
+Other        0.066079
+Part-time    0.092848
+Temporary    0.008299
+Name: fraudulent, dtype: float64
+
+
+Cell 54:
+      model  precision    recall        F1    PR_AUC   ROC_AUC  threshold
+0  Logistic   0.812500  0.800000  0.806202  0.887595  0.986086   0.752685
+1       SVM   0.866142  0.846154  0.856031  0.936968  0.987168   0.048254
+2    Forest   0.914894  0.661538  0.767857  0.868675  0.982709   0.520000
+
+
+Cell 57:
+Selected SVM
+
+
+Cell 61:
+     features  precision    recall        F1    PR_AUC   ROC_AUC  threshold
+0  structured   0.299652  0.661538  0.412470  0.370656  0.900344   0.421260
+1        text   0.876106  0.761538  0.814815  0.905304  0.981028   0.107130
+2    combined   0.866142  0.846154  0.856031  0.936968  0.987168   0.048254
+
+
+Cell 73:
+9886    senior process engineer  provide process engin...
+6522    brand   logo design contest    insight riot  i...
+4745    front desk senior nannies home care services w...
+8193    accounting clerk  15 hr  the accounting clerk ...
+5054    medium heavy duty gas and diesel technician   ...
+Name: text, dtype: str
+
+
+Cell 74:
+cat__function_Health Care Provider   -2.786666
+text__will                           -2.452952
+cat__industry_Internet               -2.211252
+cat__location_GR, I, Athens          -2.107094
+text__our                            -1.828229
+text__of                             -1.812576
+text__on                             -1.676301
+cat__industry_Education Management   -1.607812
+text__it                             -1.583352
+text__client                         -1.578991
+text__data entry                      2.219615
+text__earn                            2.226573
+text__financing                       2.252483
+text__link                            2.257254
+text__aptitude                        2.301481
+text__his                             2.340806
+text__hotel                           2.683839
+text__aptitude staffing               2.795913
+text__money                           2.914947
+text__accion                          3.769580
+dtype: float64
+text__on                             -1.141467
+text__will                           -1.124758
+text__our                            -0.990063
+text__marketing                      -0.972198
+text__50                             -0.939669
+text__prepare                        -0.903734
+text__an                             -0.893212
+cat__function_Health Care Provider   -0.891987
+text__english                        -0.871998
+text__companies                      -0.855467
+text__aptitude                        1.181020
+text__high school                     1.186189
+text__sales executive                 1.236382
+text__hotel                           1.253634
+text__his                             1.270576
+text__lean                            1.350576
+text__aptitude staffing               1.404864
+text__money                           1.661475
+text__link                            1.693026
+text__accion                          2.117924
+dtype: float64

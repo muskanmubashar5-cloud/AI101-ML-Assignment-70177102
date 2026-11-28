@@ -1,0 +1,55 @@
+Cell 4:
+True
+
+
+Cell 10:
+cuda Tesla T4
+
+
+Cell 25:
+75000 [(np.float64(13.5328), np.float64(13.0)), (np.float64(15.646586666666666), np.float64(15.0))]
+1331 [(np.float64(11.165289256198347), np.float64(9.0)), (np.float64(12.769346356123215), np.float64(11.0))]
+2000 [(np.float64(17.954), np.float64(12.0)), (np.float64(21.6145), np.float64(15.0))]
+
+
+Cell 28:
+0 [np.float64(4.763148773448866), np.float64(4.4053678285507925)]
+1 [np.float64(3.585460123958848), np.float64(4.080845673878987)]
+2 [np.float64(3.060333578456384), np.float64(3.963217951002575)]
+3 [np.float64(2.7273801933376456), np.float64(3.924039045969645)]
+4 [np.float64(2.491270776291349), np.float64(3.929168462753296)]
+5 [np.float64(2.3118639530378804), np.float64(3.9492926597595215)]
+Seconds 113.498863697052
+
+
+Cell 29:
+Vocabulary 8000 OOV 0.13654338865990864
+Vocabulary 8000 OOV 0.0699993060214208
+
+
+Cell 32:
+1 (2.8843853354106583, 14.778186869623177)
+0 10 (2.7496389650019624, 10.762301910346615)
+11 20 (3.095145922973855, 17.051521892724494)
+21 10000 (2.3380239327998833, 15.034254231553795)
+4 (3.1489628777622554, 14.685669358305892)
+0 10 (3.549830870889185, 10.307787023902055)
+11 20 (4.458766985146232, 17.56646863606679)
+21 10000 (2.385305420939781, 14.849524301178862)
+
+
+Cell 41:
+Pretrained (26.020094506621625, 43.7522296241956)
+
+
+Cell 42:
+("My 50 hours of community service meant cleaning a city I didn't care about.", 'کے بارے میں میں پرواہ نہیں ایک شہر کی صفائی کا مطلب کمیونٹی کی خدمت میری 50 گھنٹے') <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> کمیونٹی سروس کے 50 گھنٹے کا مطلب تھا کہ میں نے اس شہر کی صفائی نہیں کی تھی.
+("UM, HE'S MY MOM'S BOYFRIEND.", 'UM، وہ میری ماں اور پریمی کے.') <unk> <unk> <unk> <unk> Sangmin، وہ میری ماں کے دوست ہے.
+('Those [believers] who responded to Allah and the Messenger after injury had struck them. For those who did good among them and feared Allah is a great reward -', 'جن لوگوں نے زخم کھانے کے بعد بھی اللہ اور رسول کی پکار پر لبیک کہا اُن میں جو اشخاص نیکوکار اور پرہیز گار ہیں اُن کے لیے بڑا اجر ہے') جو لوگ اللہ کے بعد توبہ قبول کرتے ہیں اور الله کافروں کو دوست رکھتا ہے کہ ان کے لیے بخشش اور بڑا اجر ہے جن لوگوں نے زخم کھا چکنے کے بعد بھی اللہ اور رسول (صلی اللہ علیہ وآلہ وسلم) کے حکم پر لبیک کہا، اُن میں جو صاحبانِ اِحسان ہیں اور پرہیزگار ہیں، ان کے لئے بڑا اَجر ہے،
+("Family lives in Kuwait. We've been listening in on their calls.", 'فون کال سننے سے پتہ چلا کہ اس کا خاندان کویت میں ہے') <unk> <unk> <unk> <unk> <unk> <unk> ہم نے ان کے فون پر سن رہے ہیں.
+('As a fellow member of the artist community, I can testify that there is hardly an artist in this country who has not received a death threat for some reason or the other.', 'فنکار برادری کے ایک رکن کی حیثیت سے میں پوری ذمہ داری سے یہ بات کہہ رہا ہوں کہ اس ملک میں شائد ہی کوئی فنکار ایسا ہو کہ جسے کسی نہ کسی وجہ سے قتل کی دھمکی نہ ملی ہو۔') میں نے اس کے لیے ایک چشمہ جاری کر دیا گیا ہے جو کچھ یہ ہے کہ اس کی <unk> میں سے نہ ہوں۔ مَیں اِس بات کی تصدیق کر سکتا ہوں کہ اس مُلک میں کوئی مشرک نہیں جس کو کسی وجہ سے موت کا خطرہ نہ ہو ۔
+('Six gunmen dressed in paramilitary uniforms entered the Army Public School in Peshawar, with only murder on their minds. More than a hundred and thirty innocent, beautiful, and hopeful children had their lives snatched from them in the most terrifying way possible.', 'کچھ ہی دیر بعد میرے شوہر نے مجھے ایک ایس ایم ایس کیا ،اس نے لکھا کہ ہم جب ایسی ہی عمر میں تھےاور صبح ہی صبح اسکول میں اسمبلی میں کھڑے ہوتے تھے تو ہم ایسے کسی واقعے کا، تصور بھی نہیں کرسکتے تھے۔') <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> ایس آئی ایس آئی ایس آئی اے میں چھ بندوقیں اسکول میں داخل ہوئیں، اپنے دماغ پر صرف ایک سو اور تیس سے زائد زخمی ہوئے، اور بچوں کو امید ہے کہ وہ ان سے سب سے زیادہ خوفناک طریقے سے اپنی جانیں چھین لیں.
+('He created man', 'انسان کو پیدا کیا ہے') اس نے انسان کو پیدا کیا اسی نے انسان کو پیدا کیا۔
+('paper size', 'paper size') <unk> کاغذ کا سائز
+('paper size', 'paper size') <unk> کاغذ کا سائز
+('WHEN THE SKY is split asunder,', 'جب آسمان شگافتہ ہوجائے گا') <unk> <unk> <unk> جب آسمان پھٹ جائے گا
