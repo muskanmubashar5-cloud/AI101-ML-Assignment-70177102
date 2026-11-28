@@ -1,5 +1,5 @@
 # AI Use Disclosure
-# AI Use Disclosure Statement
+
 
 - **Student Name:** Muskan Mubashar
 - **Roll Number:** 70177102
